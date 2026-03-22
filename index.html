@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Dummy Trading Platform - Share Trading Simulation">
+    <title>Dummy Trading Platform | Share Market Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>DummyTrade</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#" data-page="trade"><i class="fas fa-exchange-alt"></i> Trade</a>
+                <a href="#" data-page="portfolio"><i class="fas fa-briefcase"></i> Portfolio</a>
+                <a href="#" data-page="history"><i class="fas fa-history"></i> History</a>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name">Felix Rowland</span>
+                    <span class="user-status">Accredited Investor</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="banner-content">
+                    <h1>Welcome back, Felix! 👋</h1>
+                    <p>Your investment journey starts here. Complete the 7-day waiting period to begin trading.</p>
+                </div>
+                <div class="countdown-timer">
+                    <div class="timer-label">Investment Available In:</div>
+                    <div class="timer-display">
+                        <div class="timer-unit">
+                            <span id="days">00</span>
+                            <label>Days</label>
+                        </div>
+                        <div class="timer-separator">:</div>
+                        <div class="timer-unit">
+                            <span id="hours">00</span>
+                            <label>Hours</label>
+                        </div>
+                        <div class="timer-separator">:</div>
+                        <div class="timer-unit">
+                            <span id="minutes">00</span>
+                            <label>Mins</label>
+                        </div>
+                        <div class="timer-separator">:</div>
+                        <div class="timer-unit">
+                            <span id="seconds">00</span>
+                            <label>Secs</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-info">
+                        <h3>Available Balance</h3>
+                        <p class="stat-value" id="availableBalance">$0.00</p>
+                        <span class="stat-change">Waiting period active</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-pie"></i></div>
+                    <div class="stat-info">
+                        <h3>Portfolio Value</h3>
+                        <p class="stat-value" id="portfolioValue">$0.00</p>
+                        <span class="stat-change">0 shares owned</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Return</h3>
+                        <p class="stat-value" id="totalReturn">$0.00</p>
+                        <span class="stat-change">0% change</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-history"></i></div>
+                    <div class="stat-info">
+                        <h3>Transactions</h3>
+                        <p class="stat-value" id="transactionCount">0</p>
+                        <span class="stat-change">Total trades</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Overview & Chart -->
+            <div class="market-overview">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Market Overview</h2>
+                    <div class="market-indices">
+                        <span class="index"><i class="fas fa-arrow-up"></i> S&P 500: 4,782.32</span>
+                        <span class="index"><i class="fas fa-arrow-up"></i> DOW: 37,468.12</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="marketChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Shareholders List -->
+            <div class="shareholders-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Shareholders List (36 Dummy Shareholders)</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchShareholder" placeholder="Search shareholders...">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="shareholdersTable">
+                        <thead>
+                            <tr>
+                                <th>Shareholder Name</th>
+                                <th>Shares Owned</th>
+                                <th>Current Price</th>
+                                <th>Total Value</th>
+                                <th>EPS</th>
+                                <th>P/E Ratio</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shareholdersList">
+                            <!-- Dynamic content from JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trade Page -->
+        <div id="trade" class="page">
+            <div class="trade-container">
+                <div class="trade-header">
+                    <h2><i class="fas fa-exchange-alt"></i> Trading Interface</h2>
+                    <p>Place market or limit orders to buy/shares</p>
+                </div>
+
+                <div class="trade-grid">
+                    <!-- Buy Order Form -->
+                    <div class="trade-card buy-card">
+                        <div class="card-header">
+                            <i class="fas fa-arrow-down"></i>
+                            <h3>Buy Order</h3>
+                        </div>
+                        <form id="buyOrderForm">
+                            <div class="form-group">
+                                <label>Select Shareholder</label>
+                                <select id="buyShareholder" required>
+                                    <option value="">Select a shareholder...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Order Type</label>
+                                <select id="buyOrderType">
+                                    <option value="market">Market Order</option>
+                                    <option value="limit">Limit Order</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="buyLimitPriceGroup" style="display: none;">
+                                <label>Limit Price ($)</label>
+                                <input type="number" id="buyLimitPrice" step="0.01" placeholder="Enter limit price">
+                            </div>
+                            <div class="form-group">
+                                <label>Number of Shares</label>
+                                <input type="number" id="buyQuantity" step="1" min="1" required placeholder="Enter quantity">
+                            </div>
+                            <div class="order-summary">
+                                <p>Estimated Cost: <strong id="buyEstimatedCost">$0.00</strong></p>
+                                <p>Available Balance: <strong id="availableBalanceTrade">$0.00</strong></p>
+                            </div>
+                            <button type="submit" class="btn btn-buy" id="buyBtn" disabled>
+                                <i class="fas fa-shopping-cart"></i> Place Buy Order
+                            </button>
+                            <div class="order-note">
+                                <i class="fas fa-info-circle"></i>
+                                <small>Note: Orders can only be placed after the 7-day waiting period</small>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Sell Order Form -->
+                    <div class="trade-card sell-card">
+                        <div class="card-header">
+                            <i class="fas fa-arrow-up"></i>
+                            <h3>Sell Order</h3>
+                        </div>
+                        <form id="sellOrderForm">
+                            <div class="form-group">
+                                <label>Select Your Holding</label>
+                                <select id="sellShareholder" required>
+                                    <option value="">Select a shareholder...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Order Type</label>
+                                <select id="sellOrderType">
+                                    <option value="market">Market Order</option>
+                                    <option value="limit">Limit Order</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="sellLimitPriceGroup" style="display: none;">
+                                <label>Limit Price ($)</label>
+                                <input type="number" id="sellLimitPrice" step="0.01" placeholder="Enter limit price">
+                            </div>
+                            <div class="form-group">
+                                <label>Number of Shares</label>
+                                <input type="number" id="sellQuantity" step="1" min="1" required placeholder="Enter quantity">
+                                <small class="field-note" id="maxSellNote"></small>
+                            </div>
+                            <div class="order-summary">
+                                <p>Estimated Revenue: <strong id="sellEstimatedRevenue">$0.00</strong></p>
+                                <p>Available Shares: <strong id="availableShares">0</strong></p>
+                            </div>
+                            <button type="submit" class="btn btn-sell" id="sellBtn" disabled>
+                                <i class="fas fa-chart-line"></i> Place Sell Order
+                            </button>
+                            <div class="order-note">
+                                <i class="fas fa-info-circle"></i>
+                                <small>Note: Orders can only be placed after the 7-day waiting period</small>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Order Instructions -->
+                <div class="order-instructions">
+                    <h4><i class="fas fa-book-open"></i> Order Types Explained</h4>
+                    <div class="instructions-grid">
+                        <div class="instruction">
+                            <strong>Market Order:</strong>
+                            <p>Executes immediately at the current market price. Best for guaranteed execution.</p>
+                        </div>
+                        <div class="instruction">
+                            <strong>Limit Order:</strong>
+                            <p>Executes only at your specified price or better. Best for price control.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Page -->
+        <div id="portfolio" class="page">
+            <div class="portfolio-header">
+                <h2><i class="fas fa-briefcase"></i> Your Portfolio</h2>
+                <div class="portfolio-summary">
+                    <div class="summary-item">
+                        <span>Total Holdings:</span>
+                        <strong id="totalHoldings">0</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Portfolio Value:</span>
+                        <strong id="portfolioValueSummary">$0.00</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total Invested:</span>
+                        <strong id="totalInvested">$0.00</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-charts">
+                <div class="chart-card">
+                    <h3>Portfolio Distribution</h3>
+                    <canvas id="portfolioChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Performance Timeline</h3>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="portfolio-table">
+                <h3>Your Holdings</h3>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Shareholder</th>
+                                <th>Shares Owned</th>
+                                <th>Current Price</th>
+                                <th>Total Value</th>
+                                <th>Avg Buy Price</th>
+                                <th>P/L</th>
+                                <th>Return %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="portfolioHoldings">
+                            <tr>
+                                <td colspan="7" class="empty-state">No holdings yet. Start trading after the waiting period!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Page -->
+        <div id="history" class="page">
+            <div class="history-header">
+                <h2><i class="fas fa-history"></i> Transaction History</h2>
+                <div class="filter-controls">
+                    <select id="historyFilter">
+                        <option value="all">All Transactions</option>
+                        <option value="buy">Buy Orders</option>
+                        <option value="sell">Sell Orders</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Type</th>
+                            <th>Shareholder</th>
+                            <th>Order Type</th>
+                            <th>Shares</th>
+                            <th>Price/Share</th>
+                            <th>Total</th>
+                            <th>Fees</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionHistory">
+                        <tr>
+                            <td colspan="9" class="empty-state">No transactions yet. Your trading history will appear here.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
